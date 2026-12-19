@@ -155,10 +155,12 @@ nav {
   color: var(--surface);
   position: relative;
   overflow: hidden;
+  padding: 7rem 0 4rem; /* espaço para a navbar fixa */
 }
 
 .hero-content {
-  max-width: 800px;
+  width: 100%;
+  max-width: 880px;
   padding: 0 2rem;
   animation: fadeInUp 1s ease;
   position: relative;
@@ -181,9 +183,50 @@ nav {
 }
 
 .hero .subtitle {
-  font-size: 1.3rem;
-  margin-bottom: 2rem;
-  opacity: 0.9;
+  font-size: clamp(1.05rem, 1vw + 0.8rem, 1.3rem);
+  color: var(--muted);
+  margin-bottom: 2.5rem;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+}
+
+/* Faixa de destaques */
+.hero-stats {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin-top: 4rem;
+  border-top: 1px solid var(--line);
+  padding-top: 2rem;
+}
+
+.hero-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0 1rem;
+}
+
+.hero-stat + .hero-stat {
+  border-left: 1px solid var(--line);
+}
+
+.hero-stat-value {
+  font-family: var(--font-heading);
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--surface);
+}
+
+.hero-stat-label {
+  font-size: 0.875rem;
+  color: var(--muted);
 }
 
 /* Botões */
@@ -675,6 +718,14 @@ footer {
     max-width: 300px;
     margin-bottom: 1.5rem;
   }
+  .hero-stats {
+    grid-template-columns: repeat(2, 1fr);
+    row-gap: 1.5rem;
+    margin-top: 3rem;
+  }
+  .hero-stat:nth-child(odd) {
+    border-left: none;
+  }
 }
 
 @media (max-width: 400px) {
@@ -683,6 +734,9 @@ footer {
   }
   .hero-logo {
     max-width: 240px;
+  }
+  .hero-actions a {
+    width: 100%;
   }
 }
 
