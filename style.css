@@ -87,12 +87,23 @@ nav {
 }
 
 .logo {
-  font-family: var(--font-heading);
-  font-size: 1.5rem;
-  font-weight: 700;
-  color: var(--surface);
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
   text-decoration: none;
-  transition: all 0.3s ease;
+  transition: transform 0.3s ease;
+}
+
+.logo img {
+  display: block;
+  height: 40px;
+  width: auto;
+}
+
+.logo:focus-visible {
+  outline: 2px solid var(--surface);
+  outline-offset: 4px;
+  border-radius: 50%;
 }
 
 .logo:hover {
@@ -152,6 +163,14 @@ nav {
   animation: fadeInUp 1s ease;
   position: relative;
   z-index: 1;
+}
+
+.hero-logo {
+  display: block;
+  width: 100%;
+  max-width: 440px;
+  height: auto;
+  margin: 0 auto 2rem;
 }
 
 .hero h1 {
@@ -651,6 +670,19 @@ footer {
   .profile-img {
     width: 220px;
     height: 220px;
+  }
+  .hero-logo {
+    max-width: 300px;
+    margin-bottom: 1.5rem;
+  }
+}
+
+@media (max-width: 400px) {
+  .logo img {
+    height: 36px;
+  }
+  .hero-logo {
+    max-width: 240px;
   }
 }
 
