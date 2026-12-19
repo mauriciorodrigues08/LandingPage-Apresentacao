@@ -12,14 +12,35 @@
   --accent-hover: #0174fe; /* apenas hover/focus do CTA */
   --muted: #8a94a6; /* textos secundários, tags, bordas */
   --line: rgba(242, 244, 248, 0.12); /* divisórias no fundo escuro */
+
+  /* Tipografia */
+  --font-heading: "Sora", "Segoe UI", sans-serif; /* títulos — 600/700 */
+  --font-body: "Inter", "Segoe UI", sans-serif; /* corpo — 400/500 */
+  --fs-hero: clamp(2.5rem, 5vw + 1rem, 4.25rem); /* h1 do hero */
+  --fs-section: clamp(2rem, 2.5vw + 1rem, 2.75rem); /* h2 de seção */
 }
 
 body {
-  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  font-family: var(--font-body);
+  font-weight: 400;
   line-height: 1.6;
   color: var(--surface);
   background-color: var(--base);
   overflow-x: hidden;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
 }
 
 /* Animações */
@@ -75,8 +96,9 @@ nav {
 }
 
 .logo {
+  font-family: var(--font-heading);
   font-size: 1.5rem;
-  font-weight: bold;
+  font-weight: 700;
   color: var(--surface);
   text-decoration: none;
   transition: all 0.3s ease;
@@ -142,9 +164,10 @@ nav {
 }
 
 .hero h1 {
-  font-size: 3.5rem;
+  font-size: var(--fs-hero);
   margin-bottom: 1rem;
-  font-weight: 800;
+  font-weight: 700;
+  letter-spacing: -0.02em;
 }
 
 .hero .subtitle {
@@ -160,7 +183,7 @@ nav {
   color: var(--white);
   text-decoration: none;
   border-radius: 50px;
-  font-weight: 600;
+  font-weight: 500;
   backdrop-filter: blur(10px);
   border: 2px solid rgba(255, 255, 255, 0.3);
   transition: all 0.3s ease;
@@ -198,10 +221,11 @@ nav {
 
 .section-title {
   text-align: center;
-  font-size: 2.5rem;
+  font-size: var(--fs-section);
   margin-bottom: 3rem;
   color: inherit;
-  font-weight: bold;
+  font-weight: 700;
+  letter-spacing: -0.01em;
 }
 
 /* Sobre */
@@ -367,7 +391,7 @@ nav {
   color: var(--white);
   text-decoration: none;
   font-size: 0.85rem;
-  font-weight: 600;
+  font-weight: 500;
   border: 1px solid rgba(255, 255, 255, 0.3);
   backdrop-filter: blur(6px);
   transition: all 0.3s ease;
@@ -397,7 +421,7 @@ nav {
 
 .tag {
   font-size: 0.75rem;
-  font-weight: 600;
+  font-weight: 500;
   color: var(--base);
   background: rgba(2, 11, 26, 0.06);
   padding: 0.2rem 0.7rem;
@@ -433,7 +457,7 @@ nav {
   color: var(--surface);
   border-radius: 50px;
   text-decoration: none;
-  font-weight: 600;
+  font-weight: 500;
   font-size: 0.95rem;
   transition: all 0.3s ease;
 }
@@ -544,7 +568,7 @@ nav {
   color: var(--base);
   border: none;
   border-radius: 50px;
-  font-weight: 600;
+  font-weight: 500;
   cursor: pointer;
   transition: all 0.3s ease;
   align-self: flex-start; /* Mantém o botão alinhado à esquerda */
@@ -606,9 +630,6 @@ footer {
 @media (max-width: 768px) {
   .nav-links {
     display: none;
-  }
-  .hero h1 {
-    font-size: 2.5rem;
   }
   .about-content,
   .contact-content {
