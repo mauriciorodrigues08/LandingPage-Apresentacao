@@ -4,15 +4,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Maurício Rodrigues</title>
-    <link
-      rel="icon"
-      type="image/png"
-      href="logo/Logo%20-%20MR%20Desenvolvimento%20(Perfil).png"
-    />
-    <link
-      rel="apple-touch-icon"
-      href="logo/Logo%20-%20MR%20Desenvolvimento%20(Perfil).png"
-    />
+    <link rel="icon" type="image/png" sizes="32x32" href="img/marca/favicon-32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="img/marca/apple-touch-icon-180.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -27,7 +20,8 @@
       <nav>
         <a href="#home" class="logo" aria-label="MR Desenvolvimento — voltar ao início">
           <img
-            src="logo/Logo%20-%20MR%20Desenvolvimento%20(Perfil%20Fundo%20Transparente).png"
+            src="img/marca/logo-perfil-40.png"
+            srcset="img/marca/logo-perfil-40.png 1x, img/marca/logo-perfil-80.png 2x"
             alt="Logo MR Desenvolvimento: letras MR com o símbolo de código &lt;/&gt; dentro de um círculo azul"
             width="40"
             height="40"
@@ -58,10 +52,16 @@
       <div class="hero-content">
         <img
           class="hero-logo"
-          src="logo/Logo%20-%20MR%20Desenvolvimento%20(Completa%20Fundo%20Transparente).png"
+          src="img/marca/logo-completa-880.png"
+          srcset="
+            img/marca/logo-completa-440.png 440w,
+            img/marca/logo-completa-880.png 880w
+          "
+          sizes="(max-width: 400px) 240px, (max-width: 768px) 300px, 440px"
           alt="MR Desenvolvimento — Desenvolvendo soluções em software"
-          width="2172"
-          height="724"
+          width="880"
+          height="293"
+          fetchpriority="high"
         />
         <!-- TODO: revisar a frase de valor (rascunho baseado no texto da seção "Sobre Mim") -->
         <h1>Transformo ideias em soluções digitais funcionais</h1>
