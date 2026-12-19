@@ -354,9 +354,16 @@ nav {
   text-align: center;
   font-size: var(--fs-section);
   margin-bottom: 3rem;
-  color: inherit;
   font-weight: 700;
   letter-spacing: -0.01em;
+}
+
+.section--dark .section-title {
+  color: var(--surface);
+}
+
+.section--light .section-title {
+  color: var(--base);
 }
 
 /* Sobre */
@@ -393,7 +400,7 @@ nav {
   opacity: 0.9;
 }
 
-/* Habilidades */
+/* Habilidades — cards neutros em seção clara */
 .skills-grid {
   display: flex;
   flex-wrap: wrap;
@@ -406,23 +413,22 @@ nav {
   max-width: 250px;
   background: var(--white);
   padding: 2rem;
-  border-radius: 15px;
+  border-radius: 16px;
   text-align: center;
-  box-shadow: 0 10px 30px rgba(2, 11, 26, 0.06);
-  transition: all 0.3s ease;
-  border: 1px solid rgba(2, 11, 26, 0.08);
+  border: 1px solid rgba(2, 11, 26, 0.1);
+  transition: transform 0.3s ease, border-color 0.3s ease;
 }
 
 .skill-card:hover {
-  transform: translateY(-10px);
-  box-shadow: 0 20px 40px rgba(2, 11, 26, 0.12);
+  transform: translateY(-4px);
   border-color: var(--muted);
 }
 
 .skill-icon {
-  width: 80px;
-  height: 80px;
-  background: var(--base);
+  width: 72px;
+  height: 72px;
+  background: var(--surface);
+  border: 1px solid rgba(2, 11, 26, 0.1);
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -431,17 +437,23 @@ nav {
 }
 
 .skill-icon img {
-  width: 40px;
-  height: 40px;
-  filter: brightness(0) invert(1);
+  width: 36px;
+  height: 36px;
+  filter: brightness(0); /* ícone em tom escuro, neutro */
 }
 
 .skill-card h3 {
-  margin-bottom: 1rem;
+  margin-bottom: 0.5rem;
   color: var(--base);
 }
 
-/* Projetos em Destaque */
+.skill-card p {
+  color: var(--base);
+  opacity: 0.75;
+  font-size: 0.95rem;
+}
+
+/* Projetos em Destaque — cards neutros em seção escura */
 .projects-grid {
   display: flex;
   flex-wrap: wrap;
@@ -450,67 +462,74 @@ nav {
   justify-content: center;
 }
 
-.skills-grid {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 2rem;
-  justify-content: center;
-}
-
 .project-card {
-  background: var(--surface);
-  color: var(--base);
+  display: flex;
+  flex-direction: column;
   width: 30%;
+  background: rgba(242, 244, 248, 0.03);
+  color: var(--surface);
+  border: 1px solid var(--line);
   border-radius: 16px;
   overflow: hidden;
-  border: 1px solid var(--line);
-  transition: all 0.3s ease;
+  transition: transform 0.3s ease, border-color 0.3s ease;
 }
 
 .project-card:hover {
-  transform: translateY(-8px);
+  transform: translateY(-4px);
   border-color: var(--muted);
 }
 
-/* Imagem do projeto com overlay */
-.project-image {
-  position: relative;
+/* Imagem opcional no topo do card */
+.project-thumb {
+  display: block;
   width: 100%;
-  height: 100px;
-  overflow: hidden;
-  background: var(--base);
-}
-
-.project-image img {
-  width: 100%;
-  height: 100%;
+  aspect-ratio: 16 / 9;
   object-fit: cover;
-  transition: transform 0.4s ease;
+  border-bottom: 1px solid var(--line);
 }
 
-.project-card:hover .project-image img {
-  transform: scale(1.05);
-}
-
-.project-overlay {
-  position: absolute;
-  inset: 0;
-  background: rgba(2, 11, 26, 0.85);
+/* Informações do projeto */
+.project-info {
   display: flex;
-  align-items: center;
-  justify-content: center;
-  opacity: 0;
-  transition: opacity 0.3s ease;
+  flex-direction: column;
+  flex: 1;
+  padding: 1.5rem;
 }
 
-.project-card:hover .project-overlay,
-.project-card:focus-within .project-overlay {
-  opacity: 1;
+.project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.tag {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--muted);
+  background: transparent;
+  padding: 0.2rem 0.7rem;
+  border-radius: 50px;
+  border: 1px solid var(--line);
+}
+
+.project-info h3 {
+  font-size: 1.15rem;
+  color: var(--surface);
+  margin-bottom: 0.6rem;
+}
+
+.project-info p {
+  font-size: 0.9rem;
+  color: var(--muted);
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
 }
 
 .project-links {
   display: flex;
   gap: 1rem;
+  margin-top: auto; /* alinha os botões na base do card */
 }
 
 .project-link {
@@ -522,41 +541,6 @@ nav {
 .project-link img {
   width: 16px;
   height: 16px;
-}
-
-/* Informações do projeto */
-.project-info {
-  padding: 1.5rem;
-}
-
-.project-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-bottom: 0.8rem;
-}
-
-.tag {
-  font-size: 0.75rem;
-  font-weight: 500;
-  color: var(--base);
-  background: rgba(2, 11, 26, 0.06);
-  padding: 0.2rem 0.7rem;
-  border-radius: 50px;
-  border: 1px solid rgba(2, 11, 26, 0.15);
-}
-
-.project-info h3 {
-  font-size: 1.1rem;
-  color: var(--base);
-  margin-bottom: 0.6rem;
-}
-
-.project-info p {
-  font-size: 0.9rem;
-  color: var(--base);
-  opacity: 0.75;
-  line-height: 1.6;
 }
 
 /* Botão "Ver todos no GitHub" */
