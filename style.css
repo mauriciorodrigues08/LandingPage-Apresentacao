@@ -64,15 +64,6 @@ textarea {
   }
 }
 
-@keyframes pulse {
-  0%, 100% {
-    transform: scale(1);
-  }
-  50% {
-    transform: scale(1.05);
-  }
-}
-
 /* Header */
 header {
   position: fixed;
@@ -176,25 +167,103 @@ nav {
   opacity: 0.9;
 }
 
-.cta-button {
-  display: inline-block;
-  padding: 15px 40px;
-  background: rgba(255, 255, 255, 0.15);
-  color: var(--white);
-  text-decoration: none;
+/* Botões */
+.btn-primary,
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.9rem 2rem;
   border-radius: 50px;
+  border: 2px solid transparent;
+  font-family: var(--font-body);
+  font-size: 1rem;
   font-weight: 500;
-  backdrop-filter: blur(10px);
-  border: 2px solid rgba(255, 255, 255, 0.3);
-  transition: all 0.3s ease;
-  animation: pulse 2s infinite;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.25s ease, color 0.25s ease,
+    border-color 0.25s ease, transform 0.25s ease;
 }
 
-.cta-button:hover {
+.btn-primary img,
+.btn-secondary img {
+  width: 20px;
+  height: 20px;
+  transition: filter 0.25s ease;
+}
+
+.btn-primary:hover,
+.btn-secondary:hover {
+  transform: translateY(-2px);
+}
+
+/* Primário — único uso de --accent no site */
+.btn-primary {
   background: var(--accent);
   color: var(--base);
-  transform: translateY(-3px);
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+.btn-primary:hover,
+.btn-primary:focus-visible {
+  background: var(--accent-hover);
+  color: var(--white);
+}
+
+/* Secundário — no fundo escuro (padrão) */
+.btn-secondary {
+  background: transparent;
+  border-color: var(--surface);
+  color: var(--surface);
+}
+
+.btn-secondary img {
+  filter: brightness(0) invert(1);
+}
+
+.btn-secondary:hover,
+.btn-secondary:focus-visible {
+  background: var(--surface);
+  color: var(--base);
+}
+
+.btn-secondary:hover img,
+.btn-secondary:focus-visible img {
+  filter: brightness(0);
+}
+
+/* Secundário — em seção clara */
+.section--light .btn-secondary {
+  border-color: var(--base);
+  color: var(--base);
+}
+
+.section--light .btn-secondary img {
+  filter: brightness(0);
+}
+
+.section--light .btn-secondary:hover,
+.section--light .btn-secondary:focus-visible {
+  background: var(--base);
+  color: var(--surface);
+}
+
+.section--light .btn-secondary:hover img,
+.section--light .btn-secondary:focus-visible img {
+  filter: brightness(0) invert(1);
+}
+
+/* Foco visível (teclado) */
+.btn-primary:focus-visible,
+.btn-secondary:focus-visible {
+  outline: 2px solid var(--surface);
+  outline-offset: 3px;
+}
+
+.section--light .btn-primary:focus-visible,
+.section--light .btn-secondary:focus-visible {
+  outline-color: var(--base);
 }
 
 /* Seções */
@@ -372,7 +441,8 @@ nav {
   transition: opacity 0.3s ease;
 }
 
-.project-card:hover .project-overlay {
+.project-card:hover .project-overlay,
+.project-card:focus-within .project-overlay {
   opacity: 1;
 }
 
@@ -382,29 +452,14 @@ nav {
 }
 
 .project-link {
-  display: flex;
-  align-items: center;
-  gap: 0.4rem;
   padding: 0.5rem 1.2rem;
-  border-radius: 50px;
-  background: rgba(255, 255, 255, 0.15);
-  color: var(--white);
-  text-decoration: none;
   font-size: 0.85rem;
-  font-weight: 500;
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  backdrop-filter: blur(6px);
-  transition: all 0.3s ease;
+  gap: 0.4rem;
 }
 
 .project-link img {
   width: 16px;
-  filter: brightness(0) invert(1);
-}
-
-.project-link:hover {
-  background: rgba(255, 255, 255, 0.3);
-  transform: translateY(-2px);
+  height: 16px;
 }
 
 /* Informações do projeto */
@@ -446,35 +501,6 @@ nav {
 .projects-cta {
   display: flex;
   justify-content: center;
-}
-
-.cta-button-outline {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  padding: 0.8rem 2rem;
-  border: 2px solid var(--surface);
-  color: var(--surface);
-  border-radius: 50px;
-  text-decoration: none;
-  font-weight: 500;
-  font-size: 0.95rem;
-  transition: all 0.3s ease;
-}
-
-.cta-button-outline img {
-  width: 20px;
-  filter: brightness(0) invert(1);
-}
-
-.cta-button-outline:hover {
-  background: var(--surface);
-  color: var(--base);
-  transform: translateY(-3px);
-}
-
-.cta-button-outline:hover img {
-  filter: brightness(0);
 }
 
 /* Responsivo */
@@ -563,22 +589,8 @@ nav {
 }
 
 .submit-btn {
-  padding: 1rem 2.5rem;
-  background: var(--accent);
-  color: var(--base);
-  border: none;
-  border-radius: 50px;
-  font-weight: 500;
-  cursor: pointer;
-  transition: all 0.3s ease;
   align-self: flex-start; /* Mantém o botão alinhado à esquerda */
   margin-top: 0.5rem;
-}
-
-.submit-btn:hover {
-  transform: translateY(-2px);
-  background: var(--accent-hover);
-  color: var(--white);
 }
 
 /* Ajuste para Mobile */
