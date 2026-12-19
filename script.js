@@ -36,9 +36,9 @@ window.addEventListener("load", animateOnScroll);
 window.addEventListener("scroll", () => {
   const header = document.querySelector("header");
   if (window.scrollY > 100) {
-    header.style.background = "rgba(26, 26, 46, 0.98)";
+    header.style.background = "rgba(2, 11, 26, 0.98)";
   } else {
-    header.style.background = "rgba(26, 26, 46, 0.95)";
+    header.style.background = "rgba(2, 11, 26, 0.95)";
   }
 });
 
