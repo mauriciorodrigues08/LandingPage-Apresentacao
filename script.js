@@ -67,3 +67,37 @@ const yearEl = document.getElementById("current-year");
 if (yearEl) {
   yearEl.textContent = new Date().getFullYear();
 }
+
+// Menu mobile
+const navToggle = document.querySelector(".nav-toggle");
+const navMenu = document.getElementById("nav-menu");
+
+function setMenuOpen(open) {
+  navToggle.setAttribute("aria-expanded", String(open));
+  navToggle.setAttribute("aria-label", open ? "Fechar menu" : "Abrir menu");
+  navMenu.classList.toggle("is-open", open);
+}
+
+if (navToggle && navMenu) {
+  navToggle.addEventListener("click", () => {
+    setMenuOpen(navToggle.getAttribute("aria-expanded") !== "true");
+  });
+
+  // Fecha ao escolher uma seção
+  navMenu.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => setMenuOpen(false));
+  });
+
+  // Fecha com Esc e devolve o foco ao botão
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && navMenu.classList.contains("is-open")) {
+      setMenuOpen(false);
+      navToggle.focus();
+    }
+  });
+
+  // Fecha ao voltar para a largura de desktop
+  window.matchMedia("(min-width: 769px)").addEventListener("change", (e) => {
+    if (e.matches) setMenuOpen(false);
+  });
+}

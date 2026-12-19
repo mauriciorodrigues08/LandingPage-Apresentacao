@@ -116,6 +116,54 @@ nav {
   gap: 2rem;
 }
 
+.nav-links a:focus-visible {
+  outline: 2px solid var(--surface);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+/* Botão do menu mobile (oculto no desktop) */
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 44px;
+  height: 44px;
+  padding: 0 10px;
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.nav-toggle-bar {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background: var(--surface);
+  border-radius: 2px;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.nav-toggle:focus-visible {
+  outline: 2px solid var(--surface);
+  outline-offset: 3px;
+}
+
+/* Barras viram "X" quando o menu está aberto */
+.nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(2) {
+  opacity: 0;
+}
+
+.nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
 .nav-links a {
   color: var(--surface);
   text-decoration: none;
@@ -724,8 +772,37 @@ footer {
 
 /* Responsivo */
 @media (max-width: 768px) {
+  .nav-toggle {
+    display: flex;
+  }
+  /* Menu vira painel abaixo da navbar */
   .nav-links {
     display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    gap: 0;
+    background: var(--base);
+    border-bottom: 1px solid var(--line);
+    padding: 0.5rem 1.25rem 1rem;
+  }
+  .nav-links.is-open {
+    display: flex;
+  }
+  .nav-links li + li {
+    border-top: 1px solid var(--line);
+  }
+  .nav-links a {
+    display: block;
+    padding: 0.9rem 0;
+  }
+  .nav-links a::after {
+    display: none;
+  }
+  .nav-links a:hover {
+    transform: none;
   }
   .about-content,
   .contact-content {
