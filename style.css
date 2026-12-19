@@ -270,7 +270,7 @@ nav {
 .btn-primary:hover,
 .btn-primary:focus-visible {
   background: var(--accent-hover);
-  color: var(--white);
+  color: var(--base); /* branco sobre #0174FE dá ~4,25:1 (abaixo do AA); --base dá ~4,6:1 */
 }
 
 /* Secundário — no fundo escuro (padrão) */
@@ -465,7 +465,7 @@ nav {
 .project-card {
   display: flex;
   flex-direction: column;
-  width: 30%;
+  width: calc((100% - 4rem) / 3); /* 3 colunas */
   background: rgba(242, 244, 248, 0.03);
   color: var(--surface);
   border: 1px solid var(--line);
@@ -549,10 +549,15 @@ nav {
   justify-content: center;
 }
 
-/* Responsivo */
-@media (max-width: 768px) {
-  .projects-grid {
-    grid-template-columns: 1fr;
+@media (max-width: 1024px) {
+  .project-card {
+    width: calc((100% - 2rem) / 2); /* 2 colunas */
+  }
+}
+
+@media (max-width: 640px) {
+  .project-card {
+    width: 100%; /* 1 coluna */
   }
 }
 
@@ -581,7 +586,34 @@ nav {
   transform: translateX(10px);
 }
 
+.contact-item > div:last-child {
+  min-width: 0;
+  overflow-wrap: anywhere; /* e-mail longo não estoura em 360px */
+}
+
+.contact-link {
+  color: var(--base);
+  text-decoration: underline;
+  text-decoration-color: rgba(2, 11, 26, 0.35);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: text-decoration-color 0.2s ease;
+}
+
+.contact-link:hover,
+.contact-link:focus-visible {
+  text-decoration-color: var(--base);
+  text-decoration-thickness: 2px;
+}
+
+.contact-link:focus-visible {
+  outline: 2px solid var(--base);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
 .contact-icon {
+  flex-shrink: 0;
   width: 50px;
   height: 50px;
   background: var(--base);
@@ -679,9 +711,15 @@ footer {
   filter: brightness(0) invert(1);
 }
 
-.social-link:hover {
+.social-link:hover,
+.social-link:focus-visible {
   background: rgba(242, 244, 248, 0.24);
   transform: translateY(-3px);
+}
+
+.social-link:focus-visible {
+  outline: 2px solid var(--surface);
+  outline-offset: 3px;
 }
 
 /* Responsivo */
@@ -721,6 +759,12 @@ footer {
   }
   .hero-actions a {
     width: 100%;
+  }
+  .container,
+  .hero-content,
+  nav {
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
   }
 }
 

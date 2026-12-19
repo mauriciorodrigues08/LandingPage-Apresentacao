@@ -61,3 +61,9 @@ window.addEventListener("scroll", () => {
     heroContent.style.transform = `translateY(${finalTranslateY}px)`;
   }
 });
+
+// Ano atual no rodapé
+const yearEl = document.getElementById("current-year");
+if (yearEl) {
+  yearEl.textContent = new Date().getFullYear();
+}
