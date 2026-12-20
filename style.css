@@ -5,7 +5,7 @@
 }
 
 :root {
-  --base: #020b1a; /* 60% — fundo do site, navbar, hero, seções Formação e Projetos, rodapé */
+  --base: #020b1a; /* 60% — fundo do site, navbar, hero, seções Habilidades e Projetos, rodapé */
   --surface: #f2f4f8; /* 30% — textos sobre o escuro, seções claras, cards */
   --white: #ffffff;
   --accent: #FFB020; /* 10% — SOMENTE o botão principal (CTA) */
@@ -339,7 +339,7 @@ nav {
   padding: 100px 0;
 }
 
-/* Ritmo das seções: escuras = navbar, hero, Formação, Projetos, rodapé; claras = Experiência, Habilidades, Contato */
+/* Ritmo das seções: escuras = navbar, hero, Habilidades, Projetos, rodapé; claras = Experiência, Formação, Contato */
 .section--dark {
   background: var(--base);
   color: var(--surface);
@@ -520,7 +520,12 @@ nav {
   color: var(--muted);
 }
 
-/* Habilidades — cards neutros em seção clara */
+/* Em seção clara, --muted não passa no AA (~2,8:1): usa --base com opacidade */
+.section--light .section-note {
+  color: rgba(2, 11, 26, 0.75);
+}
+
+/* Habilidades — cards neutros (padrão: seção clara) */
 .skills-grid {
   display: flex;
   flex-wrap: wrap;
@@ -600,6 +605,39 @@ nav {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
+}
+
+/* Habilidades em seção escura — mesmo visual dos cards de projeto */
+.section--dark .skill-card,
+.section--dark .skill-groups {
+  background: rgba(242, 244, 248, 0.03);
+  border-color: var(--line);
+}
+
+.section--dark .skill-card:hover {
+  border-color: var(--muted);
+}
+
+.section--dark .skill-icon {
+  background: rgba(242, 244, 248, 0.06);
+  border-color: var(--line);
+}
+
+.section--dark .skill-icon img {
+  filter: brightness(0) invert(1); /* ícone em tom claro, neutro */
+}
+
+.section--dark .skill-card h3 {
+  color: var(--surface);
+}
+
+.section--dark .skill-card p {
+  color: var(--muted);
+  opacity: 1;
+}
+
+.section--dark .skill-group-label {
+  color: var(--muted);
 }
 
 /* Projetos em Destaque — cards neutros em seção escura */
