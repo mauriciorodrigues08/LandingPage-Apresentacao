@@ -8,8 +8,8 @@
   --base: #020b1a; /* 60% — fundo do site, navbar, hero, seção Projetos, rodapé */
   --surface: #f2f4f8; /* 30% — textos sobre o escuro, seções claras, cards */
   --white: #ffffff;
-  --accent: #00e5ff; /* 10% — SOMENTE o botão principal (CTA) */
-  --accent-hover: #0174fe; /* apenas hover/focus do CTA */
+  --accent: #FFB020; /* 10% — SOMENTE o botão principal (CTA) */
+  --accent-hover: #E09400; /* apenas hover/focus do CTA */
   --muted: #8a94a6; /* textos secundários, tags, bordas */
   --line: rgba(242, 244, 248, 0.12); /* divisórias no fundo escuro */
 
@@ -206,19 +206,20 @@ nav {
   z-index: 1;
 }
 
-.hero-logo {
-  display: block;
-  width: 100%;
-  max-width: 440px;
-  height: auto;
-  margin: 0 auto 2rem;
-}
-
 .hero h1 {
   font-size: var(--fs-hero);
   margin-bottom: 1rem;
   font-weight: 700;
   letter-spacing: -0.02em;
+}
+
+.hero-name {
+  font-family: var(--font-heading);
+  font-size: clamp(1.35rem, 1.5vw + 1rem, 1.85rem);
+  font-weight: 600;
+  color: var(--surface);
+  letter-spacing: 0.02em;
+  margin-bottom: 1.5rem;
 }
 
 .hero .subtitle {
@@ -731,18 +732,11 @@ footer {
     grid-template-columns: 1fr;
     gap: 2rem;
   }
-  .hero-logo {
-    max-width: 300px;
-    margin-bottom: 1.5rem;
-  }
 }
 
 @media (max-width: 400px) {
   .logo img {
     height: 36px;
-  }
-  .hero-logo {
-    max-width: 240px;
   }
   .hero-actions a {
     width: 100%;
