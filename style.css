@@ -372,6 +372,107 @@ nav {
   color: var(--base);
 }
 
+/* Texto de apoio logo abaixo do título da seção */
+.section-intro {
+  max-width: 640px;
+  margin: -1.5rem auto 3rem;
+  text-align: center;
+  font-size: 1.05rem;
+}
+
+.section--light .section-intro {
+  color: rgba(2, 11, 26, 0.75);
+}
+
+/* Tags em seção clara (o padrão de .tag é para fundo escuro) */
+.section--light .tag {
+  color: var(--base);
+  border-color: rgba(2, 11, 26, 0.2);
+}
+
+/* Linha do tempo — Experiência (pronta para receber mais itens) */
+.timeline {
+  --timeline-gap: 2rem; /* distância entre a linha vertical e os cards */
+  list-style: none;
+  max-width: 860px;
+  margin: 0 auto;
+  padding-left: var(--timeline-gap);
+  border-left: 2px solid rgba(2, 11, 26, 0.15);
+}
+
+.timeline-item {
+  position: relative;
+}
+
+.timeline-item + .timeline-item {
+  margin-top: 2rem;
+}
+
+/* Marcador sobre a linha vertical */
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  top: 2.1rem;
+  left: calc(-1 * var(--timeline-gap) - 7px);
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--base);
+  box-shadow: 0 0 0 4px var(--surface);
+}
+
+.timeline-card {
+  background: var(--white);
+  color: var(--base);
+  border: 1px solid rgba(2, 11, 26, 0.1);
+  border-radius: 16px;
+  padding: 2rem;
+  transition: border-color 0.3s ease;
+}
+
+.timeline-card:hover {
+  border-color: var(--muted);
+}
+
+.timeline-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem 1.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.timeline-role {
+  font-size: 1.2rem;
+  color: var(--base);
+}
+
+.timeline-org {
+  margin-top: 0.25rem;
+  font-weight: 500;
+  color: rgba(2, 11, 26, 0.75);
+}
+
+.timeline-period {
+  font-size: 0.9rem;
+  font-weight: 500;
+  white-space: nowrap;
+  color: rgba(2, 11, 26, 0.75);
+}
+
+.timeline-list {
+  display: grid;
+  gap: 0.5rem;
+  padding-left: 1.2rem;
+  font-size: 0.95rem;
+  color: rgba(2, 11, 26, 0.75);
+}
+
+.timeline-card .project-tags {
+  margin: 1.5rem 0 0;
+}
+
 /* Habilidades — cards neutros em seção clara */
 .skills-grid {
   display: flex;
@@ -746,6 +847,12 @@ footer {
   nav {
     padding-left: 1.25rem;
     padding-right: 1.25rem;
+  }
+  .timeline {
+    --timeline-gap: 1.25rem;
+  }
+  .timeline-card {
+    padding: 1.5rem 1.25rem;
   }
 }
 
