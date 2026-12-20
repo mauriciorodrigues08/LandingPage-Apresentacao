@@ -573,6 +573,35 @@ nav {
   font-size: 0.95rem;
 }
 
+/* Habilidades — grupos de tags abaixo dos cards */
+.skill-groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 2rem;
+  max-width: 1096px; /* mesma largura de 4 cards + espaços */
+  margin: 3rem auto 0;
+  padding: 2rem;
+  background: var(--white);
+  border: 1px solid rgba(2, 11, 26, 0.1);
+  border-radius: 16px;
+}
+
+.skill-group-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: rgba(2, 11, 26, 0.75);
+  margin-bottom: 0.75rem;
+}
+
+.skill-group-tags {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
 /* Projetos em Destaque — cards neutros em seção escura */
 .projects-grid {
   display: flex;
@@ -898,7 +927,8 @@ footer {
   .timeline {
     --timeline-gap: 1.25rem;
   }
-  .timeline-card {
+  .timeline-card,
+  .skill-groups {
     padding: 1.5rem 1.25rem;
   }
 }
