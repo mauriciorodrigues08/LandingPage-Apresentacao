@@ -476,6 +476,74 @@ nav {
   margin: 1.5rem 0 0;
 }
 
+/* Cargos dentro de uma mesma empresa (promoção), ligados por uma linha */
+.timeline-positions {
+  --position-gap: 1.25rem; /* espaço entre um cargo e outro */
+  list-style: none;
+  margin-bottom: 1.5rem;
+}
+
+.timeline-position {
+  position: relative;
+  padding-left: 1.75rem;
+}
+
+.timeline-position + .timeline-position {
+  margin-top: var(--position-gap);
+}
+
+/* Marcador de cada cargo: vazado nos anteriores, preenchido no atual */
+.timeline-position::before {
+  content: "";
+  position: absolute;
+  top: 6px;
+  left: 0;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 2px solid var(--muted);
+  background: var(--white);
+}
+
+.timeline-position--current::before {
+  border-color: var(--base);
+  background: var(--base);
+}
+
+/* Linha que liga um cargo ao próximo */
+.timeline-position:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 20px;
+  bottom: calc(-1 * var(--position-gap) - 2px);
+  left: 4px;
+  width: 2px;
+  background: var(--muted);
+  opacity: 0.5;
+}
+
+.timeline-position-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.6rem;
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--base);
+}
+
+/* Selo "Atual" — mesmo estilo de .tag, na fonte do corpo */
+.timeline-position-title .tag {
+  font-family: var(--font-body);
+  line-height: 1.5;
+}
+
+.timeline-position .timeline-period {
+  margin-top: 0.2rem;
+}
+
 /* Card só com cabeçalho (ex.: Formação) não sobra espaço embaixo */
 .timeline-head:last-child {
   margin-bottom: 0;
@@ -501,8 +569,23 @@ nav {
   border-color: var(--muted);
 }
 
-.section--dark .timeline-role {
+.section--dark .timeline-role,
+.section--dark .timeline-position-title {
   color: var(--surface);
+}
+
+.section--dark .timeline-position::before {
+  background: var(--base);
+}
+
+.section--dark .timeline-position--current::before {
+  border-color: var(--surface);
+  background: var(--surface);
+}
+
+.section--dark .timeline-position:not(:last-child)::after {
+  background: var(--line);
+  opacity: 1;
 }
 
 .section--dark .timeline-org,
