@@ -906,7 +906,7 @@ nav {
   fill: var(--white);
 }
 
-/* Botão "Baixar currículo" abaixo das informações de contato */
+/* Botão "Ver currículo" abaixo das informações de contato */
 .contact-cv {
   align-self: flex-start;
 }
