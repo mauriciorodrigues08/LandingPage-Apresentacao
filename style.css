@@ -5,7 +5,7 @@
 }
 
 :root {
-  --base: #020b1a; /* 60% — fundo do site, navbar, hero, seção Projetos, rodapé */
+  --base: #020b1a; /* 60% — fundo do site, navbar, hero, seções Formação e Projetos, rodapé */
   --surface: #f2f4f8; /* 30% — textos sobre o escuro, seções claras, cards */
   --white: #ffffff;
   --accent: #FFB020; /* 10% — SOMENTE o botão principal (CTA) */
@@ -276,7 +276,7 @@ nav {
 .btn-primary:hover,
 .btn-primary:focus-visible {
   background: var(--accent-hover);
-  color: var(--base); /* branco sobre #0174FE dá ~4,25:1 (abaixo do AA); --base dá ~4,6:1 */
+  color: var(--base); /* branco sobre #E09400 dá ~2,5:1 (abaixo do AA); --base dá ~7,9:1 */
 }
 
 /* Secundário — no fundo escuro (padrão) */
@@ -339,7 +339,7 @@ nav {
   padding: 100px 0;
 }
 
-/* Ritmo das seções: escuras = navbar, hero, Projetos, rodapé; claras = Sobre, Habilidades, Contato */
+/* Ritmo das seções: escuras = navbar, hero, Formação, Projetos, rodapé; claras = Experiência, Habilidades, Contato */
 .section--dark {
   background: var(--base);
   color: var(--surface);
@@ -390,7 +390,7 @@ nav {
   border-color: rgba(2, 11, 26, 0.2);
 }
 
-/* Linha do tempo — Experiência (pronta para receber mais itens) */
+/* Linha do tempo — Experiência e Formação (pronta para receber mais itens) */
 .timeline {
   --timeline-gap: 2rem; /* distância entre a linha vertical e os cards */
   list-style: none;
