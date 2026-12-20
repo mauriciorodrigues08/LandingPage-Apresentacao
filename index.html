@@ -4,16 +4,44 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Maurício Rodrigues</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="img/marca/favicon-32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="img/marca/apple-touch-icon-180.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Sora:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="style.css" />
   </head>
 
   <body>
     <header>
       <nav>
-        <a href="#home" class="logo">MR</a>
-        <ul class="nav-links">
+        <a href="#home" class="logo" aria-label="MR Desenvolvimento — voltar ao início">
+          <img
+            src="img/marca/logo-perfil-40.png"
+            srcset="img/marca/logo-perfil-40.png 1x, img/marca/logo-perfil-80.png 2x"
+            alt="Logo MR Desenvolvimento: letras MR com o símbolo de código &lt;/&gt; dentro de um círculo azul"
+            width="40"
+            height="40"
+          />
+        </a>
+        <button
+          type="button"
+          class="nav-toggle"
+          aria-controls="nav-menu"
+          aria-expanded="false"
+          aria-label="Abrir menu"
+        >
+          <span class="nav-toggle-bar" aria-hidden="true"></span>
+          <span class="nav-toggle-bar" aria-hidden="true"></span>
+          <span class="nav-toggle-bar" aria-hidden="true"></span>
+        </button>
+        <ul class="nav-links" id="nav-menu">
           <li><a href="#home">Home</a></li>
-          <li><a href="#about">Sobre</a></li>
+          <li><a href="#experience">Experiência</a></li>
+          <li><a href="#education">Formação</a></li>
           <li><a href="#skills">Habilidades</a></li>
           <li><a href="#projects">Projetos</a></li>
           <li><a href="#contact">Contato</a></li>
@@ -23,70 +51,159 @@
 
     <section id="home" class="hero">
       <div class="hero-content">
-        <h1>Maurício Rodrigues</h1>
-        <p class="subtitle">Estudante de Ciência da Computação - UFOP</p>
-        <a
-          href="https://contate.me/5533999867258"
-          target="_blank"
-          class="cta-button"
-          >Entre em Contato</a
-        >
-      </div>
-    </section>
-
-    <section id="about" class="section">
-      <div class="container">
-        <h2 class="section-title fade-in">Sobre Mim</h2>
-        <div class="about-content fade-in">
-          <div class="profile-img">
-            <img src="img/about.png" alt="sobre" />
-          </div>
-          <div class="about-text">
-            <p>
-              Olá! Sou um estudante de Ciência da Computação apaixonado por
-              criar soluções digitais inovadoras e funcionais. Cursando o 3º
-              período e sendo técnico em informática pelo IFNMG, possuo um amplo desejo pelo conhecimento, sempre
-              buscando as melhores práticas e tecnologias mais recentes.
-            </p>
-
-            <p>
-              Minha jornada começou desde criança, com curiosidade sobre como os
-              sites funcionam, e desde então tenho me dedicado a transformar
-              ideias em realidade digital. Busco oportunidades de aprendizado
-              práticas, como estágios e projetos, para desenvolver minhas
-              habilidades.
-            </p>
-          </div>
+        <p class="hero-name">Maurício Rodrigues</p>
+        <h1>Transformando ideias em soluções digitais</h1>
+        <p class="subtitle">Desenvolvedor backend · COBOL/mainframe e .NET · Ciência da Computação – UFOP</p>
+        <div class="hero-actions">
+          <a
+            href="https://contate.me/5533999867258"
+            target="_blank"
+            rel="noopener"
+            class="btn-primary"
+            >Entre em Contato</a
+          >
+          <a href="#projects" class="btn-secondary">Ver Projetos</a>
         </div>
       </div>
     </section>
 
-    <section id="skills" class="section skills">
+    <section id="experience" class="section section--light experience">
+      <div class="container">
+        <h2 class="section-title fade-in">Experiência Profissional</h2>
+        <p class="section-intro fade-in">
+          Interesse especial em sistemas bancários e na integração entre tecnologias modernas e mainframe.
+        </p>
+
+        <ol class="timeline">
+          <li class="timeline-item fade-in">
+            <article class="timeline-card">
+              <div class="timeline-head">
+                <h3 class="timeline-role">Montreal Informática — alocado no Banco Mercantil</h3>
+                <p class="timeline-period">
+                  <time datetime="2026-08">Ago 2026</time> – Atual
+                </p>
+              </div>
+
+              <!-- Cargos na empresa, do mais recente para o mais antigo -->
+              <ol class="timeline-positions">
+                <li class="timeline-position timeline-position--current">
+                  <h4 class="timeline-position-title">
+                    Desenvolvedor de Software Júnior
+                    <span class="tag">Atual</span>
+                  </h4>
+                  <p class="timeline-period">
+                    <time datetime="2026-12">Dez 2026</time> – Atual
+                  </p>
+                </li>
+                <li class="timeline-position">
+                  <h4 class="timeline-position-title">Estagiário de Desenvolvimento de Software</h4>
+                  <p class="timeline-period">
+                    <time datetime="2026-08">Ago 2026</time> – <time datetime="2026-11">Nov 2026</time>
+                  </p>
+                </li>
+              </ol>
+
+              <ul class="timeline-list">
+                <li>Desenvolvimento e manutenção de serviços backend e APIs REST com C# e .NET.</li>
+                <li>Manutenção e evolução de sistemas legados em mainframe com COBOL, JCL e APIs z/OS.</li>
+                <li>Integração entre soluções .NET e o ambiente legado, com consultas e manipulação de dados em SQL/DB2.</li>
+                <li>Escrita e execução de testes, com SonarQube para acompanhar qualidade e manutenibilidade, em time ágil no core de crédito.</li>
+              </ul>
+              <div class="project-tags">
+                <span class="tag">C#</span>
+                <span class="tag">.NET</span>
+                <span class="tag">APIs REST</span>
+                <span class="tag">COBOL</span>
+                <span class="tag">JCL</span>
+                <span class="tag">z/OS</span>
+                <span class="tag">DB2</span>
+                <span class="tag">SQL</span>
+                <span class="tag">SonarQube</span>
+              </div>
+            </article>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="education" class="section section--light education">
+      <div class="container">
+        <h2 class="section-title fade-in">Formação</h2>
+
+        <ol class="timeline">
+          <li class="timeline-item fade-in">
+            <article class="timeline-card">
+              <div class="timeline-head">
+                <div>
+                  <h3 class="timeline-role">Bacharelado em Ciência da Computação</h3>
+                  <p class="timeline-org">UFOP (Universidade Federal de Ouro Preto)</p>
+                </div>
+                <p class="timeline-period">
+                  Cursando · <time datetime="2025-05">Mai 2025</time> – <time datetime="2028-12">Dez 2028</time> (previsão)
+                </p>
+              </div>
+            </article>
+          </li>
+
+          <li class="timeline-item fade-in">
+            <article class="timeline-card">
+              <div class="timeline-head">
+                <div>
+                  <h3 class="timeline-role">Técnico em Informática Integrado ao Ensino Médio</h3>
+                  <p class="timeline-org">IFNMG (Instituto Federal do Norte de Minas Gerais)</p>
+                </div>
+                <p class="timeline-period">
+                  Concluído · <time datetime="2020-02">Fev 2020</time> – <time datetime="2022-12">Dez 2022</time>
+                </p>
+              </div>
+            </article>
+          </li>
+        </ol>
+
+        <p class="section-note fade-in">Idiomas: Inglês intermediário</p>
+      </div>
+    </section>
+
+    <section id="skills" class="section section--dark skills">
       <div class="container">
         <h2 class="section-title fade-in">Minhas Habilidades</h2>
         <div class="skills-grid">
+
+          <!-- C# -->
+          <div class="skill-card fade-in">
+            <div class="skill-icon"><img src="img/c-sharp.png" alt="c#" /></div>
+            <h3>C# / .NET</h3>
+            <p>Orientação a objetos e desenvolvimento de aplicações com .NET</p>
+          </div>
 
           <!-- COBOL -->
           <div class="skill-card fade-in">
             <div class="skill-icon">
               <img src="img/cobol.png" alt="cobol" />
             </div>
-            <h3>COBOL</h3>
-            <p>Programação COBOL</p>
+            <h3>COBOL / JCL</h3>
+            <p>Processamento batch e online, com integração a APIs no z/OS</p>
           </div>
-          
+
           <!-- JAVA -->
           <div class="skill-card fade-in">
             <div class="skill-icon"><img src="img/java.png" alt="java" /></div>
-            <h3>Java</h3>
-            <p>Programação Orientada a Objetos em Java com Spring Boot</p>
+            <h3>Java / Spring</h3>
+            <p>Orientação a objetos e desenvolvimento de aplicações com Spring Boot</p>
           </div>
 
-          <!-- C# -->
+          <!-- C -->
           <div class="skill-card fade-in">
-            <div class="skill-icon"><img src="img/c-sharp.png" alt="c#" /></div>
-            <h3>C#</h3>
-            <p>Programação Orientada a Objetos em C# com .NET</p>
+            <div class="skill-icon"><img src="img/c.png" alt="c" /></div>
+            <h3>Linguagem C</h3>
+            <p>Lógica de Programação em Linguagem C</p>
+          </div>
+
+          <!-- C++ -->
+          <div class="skill-card fade-in">
+            <div class="skill-icon"><img src="img/cpp.svg" alt="c++" /></div>
+            <h3>C++</h3>
+            <p>Lógica de programação em C++</p>
           </div>
 
           <!-- PYTHON -->
@@ -95,45 +212,80 @@
               <img src="img/python.png" alt="python" />
             </div>
             <h3>Python</h3>
-            <p>Programação em Python</p>
+            <p>Lógica de programação e scripts em Python</p>
           </div>
 
-          <!-- C -->
-          <div class="skill-card fade-in">
-            <div class="skill-icon"><img src="img/c.png" alt="c" /></div>
-            <h3>Linguagem C</h3>
-            <p>Programação em Linguagem C</p>
-          </div>
-
-          <!-- FRONTEND -->
+          <!-- JAVASCRIPT -->
           <div class="skill-card fade-in">
             <div class="skill-icon">
-              <img src="img/front-end.png" alt="front end" />
+              <img src="img/javascript.svg" alt="javascript" />
             </div>
-            <h3>Frontend</h3>
-            <p>HTML5, CSS3, JavaScript</p>
+            <h3>JavaScript</h3>
+            <p>Lógica de Programação em JavaScript</p>
           </div>
 
+        </div>
+
+        <!-- Grupos de tags -->
+        <div class="skill-groups fade-in">
+          <div class="skill-group">
+            <h3 class="skill-group-label">Outras Linguagens</h3>
+            <ul class="skill-group-tags">
+              <li class="tag">SQL</li>
+              <li class="tag">JCL</li>
+            </ul>
+          </div>
+
+          <div class="skill-group">
+            <h3 class="skill-group-label">Backend e Integração</h3>
+            <ul class="skill-group-tags">
+              <li class="tag">APIs REST</li>
+              <li class="tag">APIs z/OS</li>
+              <li class="tag">Integração moderno ↔ legado</li>
+            </ul>
+          </div>
+
+          <div class="skill-group">
+            <h3 class="skill-group-label">Banco de Dados</h3>
+            <ul class="skill-group-tags">
+              <li class="tag">SQL</li>
+              <li class="tag">DB2</li>
+            </ul>
+          </div>
+
+          <div class="skill-group">
+            <h3 class="skill-group-label">Qualidade e Metodologias</h3>
+            <ul class="skill-group-tags">
+              <li class="tag">Testes automatizados</li>
+              <li class="tag">SonarQube</li>
+              <li class="tag">Times ágeis</li>
+            </ul>
+          </div>
+
+          <div class="skill-group">
+            <h3 class="skill-group-label">Ferramentas</h3>
+            <ul class="skill-group-tags">
+              <li class="tag">Git</li>
+              <li class="tag">GitHub</li>
+              <li class="tag">VS Code</li>
+              <li class="tag">Visual Studio</li>
+              <li class="tag">Linux</li>
+              <li class="tag">Windows</li>
+              <li class="tag">Figma</li>
+              <li class="tag">LaTeX (Overleaf)</li>
+            </ul>
+          </div>
         </div>
       </div>
     </section>
 
-    <section id="projects" class="section projects">
+    <section id="projects" class="section section--dark projects">
   <div class="container">
     <h2 class="section-title fade-in">Projetos em Destaque</h2>
     <div class="projects-grid">
  
       <!-- Projeto 1 -->
-      <div class="project-card fade-in">
-        <div class="project-image">
-          <div class="project-overlay">
-            <div class="project-links">
-              <a href="https://github.com/mauriciorodrigues08/Estudos/tree/main/COBOL/projeto03" target="_blank" class="project-link">
-                <img src="img/github.png" alt="GitHub" /> Ver Código
-              </a>
-            </div>
-          </div>
-        </div>
+      <article class="project-card fade-in">
         <div class="project-info">
           <div class="project-tags">
             <span class="tag">COBOL</span>
@@ -141,49 +293,40 @@
             <span class="tag">CSV</span>
             <span class="tag">IDX</span>
           </div>
-          <h3>Sistema de Gestão de Estoque e Vendas</h3>
+          <h3>Sistema Simulado de Gestão de Estoque e Vendas</h3>
           <p>
             Esse projeto permite o gerenciamento de produtos através de arquivos indexados (IDX) e o processamento de vendas integrando arquivos sequenciais (CSV). Além disso, conta com sistema CRUD completo (Create/Read/Update/Delete) para controle de estoque.
           </p>
+          <div class="project-links">
+            <a href="https://github.com/mauriciorodrigues08/Estudos/tree/main/COBOL/projeto03" target="_blank" rel="noopener" class="btn-secondary project-link">
+              <img src="img/github.png" alt="" aria-hidden="true" /> Ver Código
+            </a>
+          </div>
         </div>
-      </div>
+      </article>
 
       <!-- Projeto 2 -->
-      <div class="project-card fade-in">
-        <div class="project-image">
-          <div class="project-overlay">
-            <div class="project-links">
-              <a href="https://github.com/mauriciorodrigues08/Estudos/tree/main/COBOL/projeto01" target="_blank" class="project-link">
-                <img src="img/github.png" alt="GitHub" /> Ver Código
-              </a>
-            </div>
-          </div>
-        </div>
+      <article class="project-card fade-in">
         <div class="project-info">
           <div class="project-tags">
-            <span class="tag">COBOL</span>
-            <span class="tag">Batch</span>
-            <span class="tag">CSV</span>
-            <span class="tag">IDX</span>
+            <span class="tag">Java</span>
+            <span class="tag">MVC</span>
+            <span class="tag">Regressão Linear</span>
           </div>
-          <h3>Sistema de importação de dados</h3>
+          <h3>Sistema de Previsão de Consumo Energético</h3>
           <p>
-            Este projeto simula uma rotina de processamento batch, lendo informações de um arquivo texto delimitado (.csv) e migrando-os para uma base de dados estruturada em formato de arquivo indexado (.idx).
+            Aplicação desktop em Java Swing que analisa a relação entre temperatura e consumo de energia com regressão linear. Conta com filtros combináveis por período, temperatura e raio geográfico, detecção de outliers, gráfico interativo e exportação de relatórios.
           </p>
-        </div>
-      </div>
-      
-      <!-- Projeto 3 -->
-      <div class="project-card fade-in">
-        <div class="project-image">
-          <div class="project-overlay">
-            <div class="project-links">
-              <a href="https://github.com/mauriciorodrigues08/UFOP/tree/main/BCC266%20-%20Organizacao%20de%20Computadores/tp3" target="_blank" class="project-link">
-                <img src="img/github.png" alt="GitHub" /> Ver Código
-              </a>
-            </div>
+          <div class="project-links">
+            <a href="https://github.com/mauriciorodrigues08/UFOP/tree/main/BCC221%20-%20Programacao%20Orientada%20a%20Objetos/tp2" target="_blank" rel="noopener" class="btn-secondary project-link">
+              <img src="img/github.png" alt="" aria-hidden="true" /> Ver Código
+            </a>
           </div>
         </div>
+      </article>
+
+      <!-- Projeto 3 -->
+      <article class="project-card fade-in">
         <div class="project-info">
           <div class="project-tags">
             <span class="tag">C</span>
@@ -193,44 +336,16 @@
           <p>
             Projeto que simula o funcionamento do Processador. Esse projeto conta com manipulação de informações através das memórias principal, caches e HD.
           </p>
-        </div>
-      </div>
-      
-      <!-- Projeto 4 -->
-      <div class="project-card fade-in">
-        <div class="project-image">
-          <div class="project-overlay">
-            <div class="project-links">
-              <a href="https://github.com/mauriciorodrigues08/UFOP/tree/main/BCC202%20-%20Estrutura%20de%20Dados%20I/tp3" target="_blank" class="project-link">
-                <img src="img/github.png" alt="GitHub" /> Ver Código
-              </a>
-            </div>
+          <div class="project-links">
+            <a href="https://github.com/mauriciorodrigues08/UFOP/tree/main/BCC266%20-%20Organizacao%20de%20Computadores/tp3" target="_blank" rel="noopener" class="btn-secondary project-link">
+              <img src="img/github.png" alt="" aria-hidden="true" /> Ver Código
+            </a>
           </div>
         </div>
-        <div class="project-info">
-          <div class="project-tags">
-            <span class="tag">C</span>
-            <span class="tag">Árvores Binárias</span>
-            <span class="tag">Estrutura de Dados</span>
-          </div>
-          <h3>Compilador de Linguagem de Programação Simples</h3>
-          <p>
-            Implementação de Árvores Binárias de Busca e Pilhas em C para análise de Escopos. Foco em lógica de programação e algoritmos de busca.
-          </p>
-        </div>
-      </div>
+      </article>
 
-      <!-- Projeto 5 -->
-      <div class="project-card fade-in">
-        <div class="project-image">
-          <div class="project-overlay">
-            <div class="project-links">
-              <a href="https://www.figma.com/proto/94RjRW8KzqxM4GrOViZGfn/Alocador-de-Salas-ICEB?node-id=0-1&t=jdZBd89Mi6jaZaxm-1" target="_blank" class="project-link">
-                <img src="img/figma.png" alt="GitHub" /> Ver Protótipo
-              </a>
-            </div>
-          </div>
-        </div>
+      <!-- Projeto 4 -->
+      <article class="project-card fade-in">
         <div class="project-info">
           <div class="project-tags">
             <span class="tag">UX/UI</span>
@@ -241,20 +356,64 @@
           <p>
             Desenvolvimento de protótipo de alta fidelidade no Figma para sistema de horários universitários. Esse projeto conta com aplicação de conceitos de IHC para otimização da jornada do usuário e interface responsiva.
           </p>
+          <div class="project-links">
+            <a href="https://www.figma.com/proto/94RjRW8KzqxM4GrOViZGfn/Alocador-de-Salas-ICEB?node-id=0-1&t=jdZBd89Mi6jaZaxm-1" target="_blank" rel="noopener" class="btn-secondary project-link">
+              <img src="img/figma.png" alt="" aria-hidden="true" /> Ver Protótipo
+            </a>
+          </div>
         </div>
-      </div>
- 
+      </article>
+
+      <!-- Projeto 5 -->
+      <article class="project-card fade-in">
+        <div class="project-info">
+          <div class="project-tags">
+            <span class="tag">COBOL</span>
+            <span class="tag">Batch</span>
+            <span class="tag">CSV</span>
+            <span class="tag">IDX</span>
+          </div>
+          <h3>Sistema Simulado de Importação de Dados</h3>
+          <p>
+            Este projeto simula uma rotina de processamento batch, lendo informações de um arquivo texto delimitado (.csv) e migrando-os para uma base de dados estruturada em formato de arquivo indexado (.idx).
+          </p>
+          <div class="project-links">
+            <a href="https://github.com/mauriciorodrigues08/Estudos/tree/main/COBOL/projeto01" target="_blank" rel="noopener" class="btn-secondary project-link">
+              <img src="img/github.png" alt="" aria-hidden="true" /> Ver Código
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Projeto 6 -->
+      <article class="project-card fade-in">
+        <div class="project-info">
+          <div class="project-tags">
+            <span class="tag">C</span>
+            <span class="tag">Árvores Binárias</span>
+          </div>
+          <h3>Compilador de Linguagem de Programação Simples</h3>
+          <p>
+            Implementação de Árvores Binárias de Busca e Pilhas em C para análise de Escopos. Foco em lógica de programação e algoritmos de busca.
+          </p>
+          <div class="project-links">
+            <a href="https://github.com/mauriciorodrigues08/UFOP/tree/main/BCC202%20-%20Estrutura%20de%20Dados%20I/tp3" target="_blank" rel="noopener" class="btn-secondary project-link">
+              <img src="img/github.png" alt="" aria-hidden="true" /> Ver Código
+            </a>
+          </div>
+        </div>
+      </article>
     </div>
  
     <div class="projects-cta">
-      <a href="https://github.com/mauriciorodrigues08" target="_blank" class="cta-button-outline">
-        <img src="img/github.png" alt="GitHub" /> Ver todos os Projetos no GitHub
+      <a href="https://github.com/mauriciorodrigues08" target="_blank" rel="noopener" class="btn-secondary">
+        <img src="img/github.png" alt="" aria-hidden="true" /> Ver todos os Projetos no GitHub
       </a>
     </div>
   </div>
 </section>
 
-    <section id="contact" class="section contact">
+    <section id="contact" class="section section--light contact">
       <div class="container">
         <h2 class="section-title fade-in">Vamos Trabalhar Juntos</h2>
         <div class="contact-content">
@@ -263,40 +422,77 @@
 
             <div class="contact-item">
               <div class="contact-icon">
-                <img src="img/email.png" alt="email" />
+                <img src="img/email.png" alt="" aria-hidden="true" />
               </div>
               <div>
                 <strong>Email</strong><br />
-                mauriciosts08@gmail.com
+                <a class="contact-link" href="mailto:mauriciosts08@gmail.com"
+                  >mauriciosts08@gmail.com</a
+                >
               </div>
             </div>
 
             <div class="contact-item">
               <div class="contact-icon">
-                <img src="img/whatsapp.png" alt="whatsapp" />
+                <img src="img/whatsapp.png" alt="" aria-hidden="true" />
               </div>
-              <div><strong>Whatsapp</strong><br />(33) 99986-7258</div>
+              <div>
+                <strong>WhatsApp</strong><br />
+                <a
+                  class="contact-link"
+                  href="https://contate.me/5533999867258"
+                  target="_blank"
+                  rel="noopener"
+                  >(33) 99986-7258</a
+                >
+              </div>
             </div>
 
             <div class="contact-item">
               <div class="contact-icon">
-                <img src="img/localizacao.png" alt="localização" />
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45z" />
+                </svg>
+              </div>
+              <div>
+                <strong>LinkedIn</strong><br />
+                <a
+                  class="contact-link"
+                  href="https://www.linkedin.com/in/mauricio-rodrigues-896608389"
+                  target="_blank"
+                  rel="noopener"
+                  >Mauricio Rodrigues</a
+                >
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <div class="contact-icon">
+                <img src="img/localizacao.png" alt="" aria-hidden="true" />
               </div>
               <div>
                 <strong>Localização</strong><br />
-                Leme do Prado, Minas Gerais, Brasil
+                Ouro Preto, Minas Gerais, Brasil
               </div>
             </div>
 
             <div class="contact-item">
               <div class="contact-icon">
-                <img src="img/disponibilidade.png" alt="disponibilidade" />
+                <img src="img/disponibilidade.png" alt="" aria-hidden="true" />
               </div>
               <div>
                 <strong>Disponibilidade</strong><br />
                 Projetos freelance e estágios
               </div>
             </div>
+
+            <a
+              href="docs/Curriculo.pdf"
+              target="_blank"
+              rel="noopener"
+              class="btn-secondary contact-cv"
+              >Ver currículo (PDF)</a
+            >
           </div>
 
           <form
@@ -343,7 +539,7 @@
                 required
               ></textarea>
             </div>
-            <button type="submit" class="submit-btn">Enviar Mensagem</button>
+            <button type="submit" class="btn-primary submit-btn">Enviar Mensagem</button>
           </form>
         </div>
       </div>
@@ -354,23 +550,39 @@
         <a
           href="https://instagram.com/mauriciorodrigues.08"
           target="_blank"
+          rel="noopener"
           class="social-link"
-          ><img src="img/instagram.png" alt="instagram"
+          aria-label="Instagram"
+          ><img src="img/instagram.png" alt="" aria-hidden="true"
         /></a>
         <a
           href="https://contate.me/5533999867258"
           target="_blank"
+          rel="noopener"
           class="social-link"
-          ><img src="img/whatsapp.png" alt="whatsapp"
+          aria-label="WhatsApp"
+          ><img src="img/whatsapp.png" alt="" aria-hidden="true"
         /></a>
         <a
           href="https://github.com/mauriciorodrigues08"
           target="_blank"
+          rel="noopener"
           class="social-link"
-          ><img src="img/github.png" alt="github"
+          aria-label="GitHub"
+          ><img src="img/github.png" alt="" aria-hidden="true"
         /></a>
+        <a
+          href="https://www.linkedin.com/in/mauricio-rodrigues-896608389"
+          target="_blank"
+          rel="noopener"
+          class="social-link"
+          aria-label="LinkedIn"
+          ><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45z" />
+          </svg></a
+        >
       </div>
-      <p>&copy; 2025 Maurício Rodrigues. Todos os direitos reservados.</p>
+      <p>&copy; <span id="current-year">2025</span> Maurício Rodrigues. Todos os direitos reservados.</p>
     </footer>
 
     <script src="script.js" defer></script>
