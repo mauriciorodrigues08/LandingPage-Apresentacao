@@ -457,8 +457,11 @@ nav {
 .timeline-period {
   font-size: 0.9rem;
   font-weight: 500;
-  white-space: nowrap;
   color: rgba(2, 11, 26, 0.75);
+}
+
+.timeline-period time {
+  white-space: nowrap; /* "Ago 2026" nunca quebra no meio */
 }
 
 .timeline-list {
@@ -471,6 +474,50 @@ nav {
 
 .timeline-card .project-tags {
   margin: 1.5rem 0 0;
+}
+
+/* Card só com cabeçalho (ex.: Formação) não sobra espaço embaixo */
+.timeline-head:last-child {
+  margin-bottom: 0;
+}
+
+/* Linha do tempo em seção escura — mesmo visual dos cards de projeto */
+.section--dark .timeline {
+  border-left-color: var(--line);
+}
+
+.section--dark .timeline-item::before {
+  background: var(--surface);
+  box-shadow: 0 0 0 4px var(--base);
+}
+
+.section--dark .timeline-card {
+  background: rgba(242, 244, 248, 0.03);
+  color: var(--surface);
+  border-color: var(--line);
+}
+
+.section--dark .timeline-card:hover {
+  border-color: var(--muted);
+}
+
+.section--dark .timeline-role {
+  color: var(--surface);
+}
+
+.section--dark .timeline-org,
+.section--dark .timeline-period,
+.section--dark .timeline-list {
+  color: var(--muted);
+}
+
+/* Linha final discreta abaixo do conteúdo da seção */
+.section-note {
+  max-width: 860px;
+  margin: 2.5rem auto 0;
+  text-align: center;
+  font-size: 0.95rem;
+  color: var(--muted);
 }
 
 /* Habilidades — cards neutros em seção clara */
